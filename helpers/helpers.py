@@ -26,6 +26,17 @@ logger.addHandler(file_handler)
 logger.addHandler(stream_handler)
 
 
+def _assert_users_settings_exists() -> None:
+    """Raise an error if users_settings.json does not exist."""
+    try:
+        with open(users_settings_path, "r", encoding="utf-8"):
+            pass
+    except FileNotFoundError as e:
+        raise FileNotFoundError(
+            "Missing users settings file. Create 'users/users_settings.json' (you can copy 'users/users_settings.json.example')."
+        ) from e
+
+
 def get_channel_messages(channel_name: str) -> list[Message]:
     """
     Gets messages from the channel for the period of time.
@@ -111,6 +122,7 @@ def add_new_user_if_not_exists(user_id: int) -> None:
     Adds a new user to the database (json).
     User is subscribed to all channels by default.
     """
+    _assert_users_settings_exists()
     user_exists = False
     with open(users_settings_path, "r") as f:
         users_settings = json.load(f)
@@ -130,6 +142,7 @@ def get_user_subscriptions(user_id: int) -> list[str]:
     """
     Returns user subscriptions.
     """
+    _assert_users_settings_exists()
     with open(users_settings_path, "r") as f:
         users_settings = json.load(f)
         for user in users_settings:
