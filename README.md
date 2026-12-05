@@ -14,7 +14,7 @@ To check how it works just try it yourself https://t.me/news_custom_aggregator_b
 ## How to start
 - Create and fill in `.env` in the root folder of the project (folder with `main.py` and `.env.example`).
 - Create `user_settings.json` in the `users` folder. It is advised to copy data from `users_settings.json.example`.
-- Run main.py
+- Run main.py (`python main.py`)
 - Terminal will ask you for bot token and phone number. Provide this information. For details see "Sessions" below.
 
 **Important**. Telegram custom news aggregator uses "Bot API" and "Telegram API", bot and userbot accordingly. Which means you need to have a bot and a telegram account.
@@ -36,12 +36,13 @@ How to obtain bot token: https://core.telegram.org/bots/tutorial#obtain-your-bot
 - `API_ID` - get it using the guide https://core.telegram.org/api/obtaining_api_id \
 - `API_HASH` - get it using the guide https://core.telegram.org/api/obtaining_api_id \
 - `BOT_TOKEN` - get it using the guide https://core.telegram.org/bots/tutorial#obtain-your-bot-token \
-- `CHANNELS` - channels which will be parsed to get news; at the moment `username` of the channel is used, NOT `id`; in the current version 1.0 the channels are hardcoded, so use the value provided in `.env.example`
+- `CHANNELS` - channels which will be parsed to get news; at the moment `username` of the channel is used, NOT `id`; in the current version 1.1 the channels are hardcoded, so use the value provided in `.env.example`
 - `TIME_PERIOD_MINUTES` - get news for this period, default value is 720 (hint: 720 is 12 hours, 1440 is 24 hours).
 - `MAX_MESSAGE_LENGTH` - maximus length of message in telegram, used to split too long messages; default value is 4096, higher values will cause error.
 - `MESSAGES_PER_CHANNEL_LIMIT` - amount of messages which userbot will read from one telegram channel; recommended values are from 50 to 100.
 - `ADMIN_CHAT_ID` - optional, sends the message to the according chat if there is some error or other administrative issue; default value is empty (literally, nothing after `=`).
 - `DEBUG` - used in code to trigger debug mode; default value is False.
+- `PROXY` - use proxy, the parameters are declared in `main.py`; default value is False.
 
 
 ## Users settings

@@ -1,2 +1,2 @@
 environs==14.4.0
-Pyrogram==2.0.106
+pyrogram==2.0.106

@@ -24,6 +24,7 @@ class Config:
     max_message_length: int
     messages_per_channel_limit: int
     debug: bool
+    proxy: bool
     admin_chat_id: int | None = None
 
 
@@ -43,4 +44,5 @@ def load_config(path: str | None = None) -> Config:
         messages_per_channel_limit=env.int("MESSAGES_PER_CHANNEL_LIMIT"),
         admin_chat_id=env("ADMIN_CHAT_ID"),
         debug=env.bool("DEBUG"),
+        proxy=env.bool("PROXY"),
     )
