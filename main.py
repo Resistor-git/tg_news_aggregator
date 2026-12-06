@@ -29,7 +29,7 @@ bot = Client(
     config.tg_bot.api_id,
     config.tg_bot.api_hash,
     config.tg_bot.bot_token,
-    plugins=dict(root="plugins"),
+    plugins={"root": "plugins"},
     proxy=proxy
 )
 
