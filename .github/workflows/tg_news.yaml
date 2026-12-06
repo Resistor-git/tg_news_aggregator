@@ -13,8 +13,8 @@ jobs:
         name: Checkout repo
         uses: actions/checkout@v4
       -
-        name: Check code formatting with black
-        uses: psf/black@stable
+        name: Check code formatting with Ruff
+        uses: astral-sh/ruff-action@v4.1.0
 
   build_and_push_to_docker_hub:
     name: Push docker image to docker hub

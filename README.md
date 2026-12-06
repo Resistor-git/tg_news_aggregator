@@ -67,7 +67,7 @@ All subscriptions are stored in the `users\user_settings.json`. The file has the
 ```
 
 ## GitHub Workflow
-Workflow checks that code is formatted according to the black standard. Remove job 'linter' from the workflow if you use another standard.\
+Workflow checks that code is formatted according to the Ruff standard. Remove job 'linter' from the workflow if you use another standard.\
 Be aware, that workflow launches `docker system prune -f` after deployment. You may consider to remove this line.
 
 ## How to deploy to the remote server
