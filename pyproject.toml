@@ -1,0 +1,45 @@
+[project]
+name = "tg_news_aggregator"
+version = "0.1.1"
+description = "Telegram news aggregator bot"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+exclude = [
+    ".git",
+    "__pycache__",
+    "venv",
+    ".venv",
+    "env",
+    "*.session*",
+    "logs",
+    ".dockerignore",
+    "*plan*",
+    "build_container.txt",
+    "*debug*",
+    "todo.txt",
+    "*users_settings.json",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "F",      # pyflakes
+    "I",      # isort
+    "UP",     # pyupgrade
+    "B",      # flake8-bugbear
+    "SIM",    # flake8-simplify
+]
+ignore = [
+    "E501",   # line-too-long (контролируется форматтером)
+]
+
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"

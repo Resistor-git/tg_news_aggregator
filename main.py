@@ -21,7 +21,7 @@ userbot = Client(
     config.tg_userbot.api_id,
     config.tg_userbot.api_hash,
     no_updates=True,
-    proxy=proxy
+    proxy=proxy,
 )
 
 bot = Client(
@@ -30,7 +30,7 @@ bot = Client(
     config.tg_bot.api_hash,
     config.tg_bot.bot_token,
     plugins={"root": "plugins"},
-    proxy=proxy
+    proxy=proxy,
 )
 
 
