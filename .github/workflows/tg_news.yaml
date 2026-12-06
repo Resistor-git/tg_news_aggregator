@@ -15,7 +15,14 @@ jobs:
       -
         name: Check code formatting with Ruff
         uses: astral-sh/ruff-action@v4.1.0
-
+        with:
+          args: "format --check"
+      -
+        name: Check code style (lint) with Ruff
+        uses: astral-sh/ruff-action@v4.1.0
+        with:
+          args: "check"
+      
   build_and_push_to_docker_hub:
     name: Push docker image to docker hub
     runs-on: ubuntu-latest
