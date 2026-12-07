@@ -1,28 +1,28 @@
-import logging.handlers
 import json
+import logging.handlers
 
 from pyrogram import Client, errors, filters
 from pyrogram.types import (
-    Message,
-    InlineKeyboardMarkup,
     CallbackQuery,
+    InlineKeyboardMarkup,
+    Message,
 )
 
-from main import config, userbot, users_settings_path
 from helpers.helpers import (
+    add_new_user_if_not_exists,
+    digest_filter,
     get_channel_messages,
     get_headers_from_messages,
-    message_for_user,
-    digest_filter,
-    add_new_user_if_not_exists,
     get_user_subscriptions,
+    message_for_user,
 )
 from keyboards import (
-    keyboard_inline_change_channels,
     keyboard_inline_add_remove_channels,
+    keyboard_inline_change_channels,
     keyboard_main,
 )
-from lexicon import LEXICON, CHANNELS_HUMAN_READABLE
+from lexicon import CHANNELS_HUMAN_READABLE, LEXICON
+from main import config, userbot, users_settings_path
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.DEBUG)
@@ -200,7 +200,7 @@ def remove_channel(client, query: CallbackQuery):
     _keyboard: InlineKeyboardMarkup = keyboard_inline_change_channels(
         query.from_user.id, query.data
     )
-    with open(users_settings_path, "r") as f:
+    with open(users_settings_path) as f:
         users_settings: list[dict] = json.load(f)
         users_settings_changed: bool = False
         for user in users_settings:
@@ -255,7 +255,10 @@ def add_channel(client, query: CallbackQuery):
     _keyboard_channels_to_add: InlineKeyboardMarkup = keyboard_inline_change_channels(
         query.from_user.id, query.data
     )
-    users_settings: list[dict] = json.load(open(users_settings_path))
+    # users_settings: list[dict] = json.load(open(users_settings_path))
+    with open(users_settings_path) as f:
+        users_settings: list[dict] = json.load(f)
+
     users_settings_changed: bool = False
     for user in users_settings:
         if user["id"] == query.from_user.id:

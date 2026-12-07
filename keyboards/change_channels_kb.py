@@ -2,12 +2,12 @@ import json
 import logging.handlers
 
 from pyrogram.types import (
-    InlineKeyboardMarkup,
     InlineKeyboardButton,
+    InlineKeyboardMarkup,
 )
 
-from main import config, users_settings_path
 from lexicon import CHANNELS_HUMAN_READABLE
+from main import config, users_settings_path
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.DEBUG)
@@ -48,7 +48,7 @@ def keyboard_inline_change_channels(
     If user wants to add channels, returns keyboard with missing channels.
     If user wants to remove channels, returns keyboard with already added channels.
     """
-    with open(users_settings_path, "r") as f:
+    with open(users_settings_path) as f:
         buttons: list[InlineKeyboardButton] = []
         users_settings = json.load(f)
         try:

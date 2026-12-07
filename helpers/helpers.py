@@ -1,8 +1,8 @@
-import logging.handlers
 import json
+import logging.handlers
 import re
+from collections.abc import AsyncGenerator
 from datetime import datetime, timedelta
-from typing import AsyncGenerator
 
 from pyrogram.types import Message
 
@@ -29,7 +29,7 @@ logger.addHandler(stream_handler)
 def _assert_users_settings_exists() -> None:
     """Raise an error if users_settings.json does not exist."""
     try:
-        with open(users_settings_path, "r", encoding="utf-8"):
+        with open(users_settings_path, encoding="utf-8"):
             pass
     except FileNotFoundError as e:
         raise FileNotFoundError(
@@ -110,9 +110,9 @@ def digest_filter(messages: list[Message]) -> list[Message]:
         flags=re.IGNORECASE,
     )
     for message in messages:
-        if message.text and _keywords.search(message.text.split("\n")[0]):
-            digests.append(message)
-        elif message.caption and _keywords.search(message.caption.split("\n")[0]):
+        text_match = message.text and _keywords.search(message.text.split("\n")[0])
+        caption_match = message.caption and _keywords.search(message.caption.split("\n")[0])
+        if text_match or caption_match:
             digests.append(message)
     return digests
 
@@ -124,7 +124,7 @@ def add_new_user_if_not_exists(user_id: int) -> None:
     """
     _assert_users_settings_exists()
     user_exists = False
-    with open(users_settings_path, "r") as f:
+    with open(users_settings_path) as f:
         users_settings = json.load(f)
         for user in users_settings:
             if user["id"] == user_id:
@@ -143,7 +143,7 @@ def get_user_subscriptions(user_id: int) -> list[str]:
     Returns user subscriptions.
     """
     _assert_users_settings_exists()
-    with open(users_settings_path, "r") as f:
+    with open(users_settings_path) as f:
         users_settings = json.load(f)
         for user in users_settings:
             if user["id"] == user_id:
