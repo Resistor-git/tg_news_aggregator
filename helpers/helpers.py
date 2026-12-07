@@ -111,7 +111,9 @@ def digest_filter(messages: list[Message]) -> list[Message]:
     )
     for message in messages:
         text_match = message.text and _keywords.search(message.text.split("\n")[0])
-        caption_match = message.caption and _keywords.search(message.caption.split("\n")[0])
+        caption_match = message.caption and _keywords.search(
+            message.caption.split("\n")[0]
+        )
         if text_match or caption_match:
             digests.append(message)
     return digests
