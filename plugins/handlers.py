@@ -123,7 +123,8 @@ def all_news(client, message: Message):
 @Client.on_message(filters.command(["digest"]) | filters.regex("Дайджест за 12 часов"))
 def digest(client, message: Message):
     """
-    Sends digest messages to the client. If there are no digests, sends informational message.
+    Sends digest messages to the client. If there are no digests, sends informational
+    message.
     Only news from subscriptions are included.
     """
     empty_digest = True
