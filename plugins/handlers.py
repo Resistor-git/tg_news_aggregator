@@ -50,7 +50,10 @@ def start_command(client, message: Message):
     """
     client.send_message(
         chat_id=message.chat.id,
-        text="Кнопки ниже позволяют прочитать все новости за 12 ч. или только выжимку из некоторых каналов.",
+        text=(
+            "Кнопки ниже позволяют прочитать все новости за 12 ч. "
+            "или только выжимку из некоторых каналов."
+        ),
         reply_markup=keyboard_main,
     )
     add_new_user_if_not_exists(message.chat.id)
